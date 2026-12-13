@@ -1,0 +1,310 @@
+{
+  "entities": {
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "A culinary dish or beverage listed on The Bistro Table menu with pricing in INR (₹) and optional offer discounts.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique dish identifier."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Dish display name."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600,
+          "description": "Culinary description and ingredients."
+        },
+        "price": {
+          "type": "number",
+          "description": "Base price in Indian Rupees (₹)."
+        },
+        "offerPercent": {
+          "type": "number",
+          "description": "Optional percentage discount (0-85)."
+        },
+        "offerLabel": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Optional offer badge label."
+        },
+        "available": {
+          "type": "boolean",
+          "description": "Whether the dish is currently available."
+        },
+        "rating": {
+          "type": "number",
+          "description": "Average guest rating (1-5)."
+        },
+        "reviewCount": {
+          "type": "number",
+          "description": "Number of dish reviews."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Appetizers", "Salads", "Main Courses", "Desserts", "Beverages"],
+          "description": "Menu category."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["veg", "nonveg"],
+          "description": "Dietary classification."
+        },
+        "tag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Optional editorial tag."
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Optional image URL or asset path."
+        },
+        "artwork": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional SVG artwork variant."
+        },
+        "prepMinutes": {
+          "type": "number",
+          "description": "Estimated kitchen preparation time in minutes."
+        },
+        "allergens": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Optional allergen summary."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created or updated."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "price",
+        "rating",
+        "reviewCount",
+        "category",
+        "type",
+        "prepMinutes"
+      ]
+    },
+    "StoreOffer": {
+      "title": "StoreOffer",
+      "description": "Active restaurant-wide promotional offer banner shown on the bistro profile card.",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether the storewide offer banner is displayed."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Offer headline."
+        },
+        "badgeText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Short offer highlight (e.g. 15% OFF)."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "Offer details and terms."
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Promotional code."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last modified server timestamp."
+        }
+      },
+      "required": ["enabled", "title", "badgeText", "description", "code"]
+    },
+    "RestaurantProfile": {
+      "title": "RestaurantProfile",
+      "description": "Public profile metadata for The Bistro Table.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "cuisines": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "address": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "hours": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "rating": {
+          "type": "number"
+        },
+        "reviewCountLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "serviceStyle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "distance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "priceForTwo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "cuisines",
+        "address",
+        "hours",
+        "rating",
+        "reviewCountLabel",
+        "serviceStyle",
+        "distance",
+        "priceForTwo",
+        "tagline"
+      ]
+    },
+    "GuestReview": {
+      "title": "GuestReview",
+      "description": "A verified diner review submitted by a signed-in guest.",
+      "type": "object",
+      "properties": {
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "roleOrContext": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "rating": {
+          "type": "number"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "orderedDish": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 800
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "authorUid",
+        "author",
+        "roleOrContext",
+        "rating",
+        "date",
+        "orderedDish",
+        "comment",
+        "createdAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized restaurant administrator record.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/menuItems/{dishId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Publicly readable restaurant menu items managed by admins."
+    },
+    "/settings/storeOffer": {
+      "schema": { "$ref": "#/entities/StoreOffer" },
+      "description": "Storewide active promotional offer banner."
+    },
+    "/settings/restaurantInfo": {
+      "schema": { "$ref": "#/entities/RestaurantProfile" },
+      "description": "Public restaurant profile information."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/GuestReview" },
+      "description": "Public guest dining reviews."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role documents for owner access."
+    }
+  }
+}

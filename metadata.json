@@ -1,0 +1,6 @@
+{
+  "name": "The Bistro Table",
+  "description": "Continental, Italian, and artisanal bistro dishes from The Bistro Table in New York — order online, explore the dining menu, read guest reviews, and view the gallery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
