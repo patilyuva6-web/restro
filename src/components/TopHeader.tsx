@@ -1,4 +1,4 @@
-import { UtensilsCrossed } from 'lucide-react';
+import { ShoppingBag } from 'lucide-react';
 
 export type ActiveTab = 'Menu' | 'Dining Menu' | 'Reviews';
 
@@ -7,6 +7,8 @@ interface TopHeaderProps {
   onSelectTab: (tab: ActiveTab) => void;
   onLogoClick?: () => void;
   restaurantName: string;
+  cartCount: number;
+  onOpenCart: () => void;
 }
 
 const NAV_TABS: ActiveTab[] = ['Menu', 'Dining Menu', 'Reviews'];
@@ -16,6 +18,8 @@ export function TopHeader({
   onSelectTab,
   onLogoClick,
   restaurantName,
+  cartCount,
+  onOpenCart,
 }: TopHeaderProps) {
   return (
     <header className="sticky top-0 z-30 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E4E0D8]">
@@ -30,7 +34,7 @@ export function TopHeader({
               onSelectTab('Menu');
             }
           }}
-          className="font-serif text-lg sm:text-xl font-semibold tracking-tight text-[#181715] whitespace-nowrap truncate max-w-[185px] sm:max-w-none shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7A1F2B] cursor-pointer text-left"
+          className="font-serif text-lg sm:text-xl font-semibold tracking-tight text-[#181715] whitespace-nowrap truncate max-w-[190px] sm:max-w-none shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7A1F2B] cursor-pointer text-left"
         >
           {restaurantName}
         </button>
@@ -66,15 +70,16 @@ export function TopHeader({
           })}
         </nav>
 
-        {/* Zone 3: Tasting Menu CTA */}
+        {/* Zone 3: Cart CTA */}
         <div className="flex items-center shrink-0">
           <button
             type="button"
-            onClick={() => onSelectTab('Dining Menu')}
-            className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 min-h-[40px] py-2 rounded-lg bg-[#7A1F2B] hover:bg-[#611721] text-white text-xs sm:text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7A1F2B]"
+            onClick={onOpenCart}
+            aria-label={`Open cart, ${cartCount} items`}
+            className="inline-flex items-center gap-2 px-3.5 sm:px-4 min-h-[40px] py-2 rounded-full bg-[#E23744] hover:bg-[#C82B37] text-white text-xs sm:text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E23744]"
           >
-            <UtensilsCrossed className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>Tasting Menu</span>
+            <ShoppingBag className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Cart{cartCount > 0 ? ` (${cartCount})` : ''}</span>
           </button>
         </div>
       </div>
