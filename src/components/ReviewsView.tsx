@@ -159,7 +159,7 @@ export function ReviewsView({
   return (
     <section
       aria-label="Guest Reviews"
-      className="max-w-[1160px] mx-auto px-4 sm:px-6 pt-8 pb-24"
+      className="max-w-[1160px] mx-auto px-3 sm:px-6 pt-6 sm:pt-8 pb-20"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left: Reviews Feed */}

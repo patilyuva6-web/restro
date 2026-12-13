@@ -16,13 +16,14 @@
 }
 
 @layer base {
-  html {
+  html, body {
     font-family: var(--font-sans);
     background-color: var(--color-canvas);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   h1, h2, .font-display {

@@ -138,7 +138,7 @@ export function MenuCatalog({ menuItems }: MenuCatalogProps) {
   return (
     <section
       aria-label="Restaurant Menu"
-      className="max-w-[1160px] mx-auto px-4 sm:px-6 pt-7 pb-20"
+      className="max-w-[1160px] mx-auto px-3 sm:px-6 pt-6 sm:pt-7 pb-20"
     >
       {/* Search & Filter Toggle Row */}
       <div className="flex items-center gap-3">
@@ -222,7 +222,7 @@ export function MenuCatalog({ menuItems }: MenuCatalogProps) {
               type="button"
               onClick={() => setOffersOnly((v) => !v)}
               aria-pressed={offersOnly}
-              className={`px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3.5 min-h-[38px] py-2 text-xs font-medium rounded-lg border transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                 offersOnly
                   ? 'bg-[#1E6B4B] border-[#1E6B4B] text-white'
                   : 'bg-white border-[#E4E0D8] text-[#181715] hover:bg-[#F3F1EC]'
@@ -235,7 +235,7 @@ export function MenuCatalog({ menuItems }: MenuCatalogProps) {
               type="button"
               onClick={() => setBestsellersOnly((v) => !v)}
               aria-pressed={bestsellersOnly}
-              className={`px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3.5 min-h-[38px] py-2 text-xs font-medium rounded-lg border transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                 bestsellersOnly
                   ? 'bg-[#7A1F2B] border-[#7A1F2B] text-white'
                   : 'bg-white border-[#E4E0D8] text-[#181715] hover:bg-[#F3F1EC]'
@@ -248,7 +248,7 @@ export function MenuCatalog({ menuItems }: MenuCatalogProps) {
               type="button"
               onClick={() => setRatingFourPlus((v) => !v)}
               aria-pressed={ratingFourPlus}
-              className={`px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3.5 min-h-[38px] py-2 text-xs font-medium rounded-lg border transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                 ratingFourPlus
                   ? 'bg-[#7A1F2B] border-[#7A1F2B] text-white'
                   : 'bg-white border-[#E4E0D8] text-[#181715] hover:bg-[#F3F1EC]'
@@ -265,7 +265,7 @@ export function MenuCatalog({ menuItems }: MenuCatalogProps) {
                 )
               }
               aria-pressed={sortMode === 'price-asc'}
-              className={`px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3.5 min-h-[38px] py-2 text-xs font-medium rounded-lg border transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                 sortMode === 'price-asc'
                   ? 'bg-[#7A1F2B] border-[#7A1F2B] text-white'
                   : 'bg-white border-[#E4E0D8] text-[#181715] hover:bg-[#F3F1EC]'
@@ -391,15 +391,15 @@ export function MenuCatalog({ menuItems }: MenuCatalogProps) {
                               setSelectedDish(dish);
                             }
                           }}
-                          className={`group bg-white border border-[#E4E0D8] hover:border-[#C5BFB3] rounded-xl overflow-hidden flex items-stretch min-h-[152px] transition-all duration-150 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7A1F2B] ${
+                          className={`group bg-white border border-[#E4E0D8] hover:border-[#C5BFB3] rounded-xl overflow-hidden flex items-stretch min-h-[140px] sm:min-h-[152px] transition-all duration-150 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7A1F2B] ${
                             !isAvailable ? 'opacity-65' : ''
                           }`}
                         >
                           {/* Left Content */}
-                          <div className="flex-1 min-w-0 p-4 sm:p-5 flex flex-col justify-between">
+                          <div className="flex-1 min-w-0 p-3.5 sm:p-5 flex flex-col justify-between">
                             <div>
                               {/* Zero-pill unboxed metadata row */}
-                              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#5C5852] mb-2">
+                              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#5C5852] mb-1.5 sm:mb-2">
                                 <span className="inline-flex items-center gap-1.5 font-medium text-[#181715]">
                                   <span
                                     aria-hidden="true"
@@ -460,8 +460,8 @@ export function MenuCatalog({ menuItems }: MenuCatalogProps) {
                                 )}
                               </div>
 
-                              <div className="flex items-baseline justify-between gap-3">
-                                <h3 className="font-serif text-lg font-semibold text-[#181715] leading-snug group-hover:text-[#7A1F2B] transition-colors">
+                              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-3">
+                                <h3 className="font-serif text-base sm:text-lg font-semibold text-[#181715] leading-snug group-hover:text-[#7A1F2B] transition-colors">
                                   {dish.name}
                                 </h3>
                                 <div className="flex items-baseline gap-2 shrink-0 tabular-nums">
@@ -470,30 +470,30 @@ export function MenuCatalog({ menuItems }: MenuCatalogProps) {
                                       {formatRupees(dish.price)}
                                     </span>
                                   )}
-                                  <span className="text-base font-semibold text-[#181715]">
+                                  <span className="text-sm sm:text-base font-semibold text-[#181715]">
                                     {formatRupees(finalPrice)}
                                   </span>
                                 </div>
                               </div>
 
-                              <p className="mt-1.5 text-[13px] leading-relaxed text-[#5C5852] line-clamp-2">
+                              <p className="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-[#5C5852] line-clamp-2">
                                 {dish.description}
                               </p>
                             </div>
 
-                            <div className="mt-3 pt-2 flex items-center justify-between text-[11px] text-[#5C5852]">
+                            <div className="mt-2.5 sm:mt-3 pt-2 flex items-center justify-between gap-2 text-[11px] text-[#5C5852]">
                               <span className="inline-flex items-center gap-1 tabular-nums">
-                                <Clock className="w-3 h-3" aria-hidden="true" />
+                                <Clock className="w-3 h-3 shrink-0" aria-hidden="true" />
                                 {dish.prepMinutes} min prep
                               </span>
-                              <span className="font-medium text-[#7A1F2B]">
-                                {isAvailable ? 'View dish details →' : 'Currently Sold Out'}
+                              <span className="font-medium text-[#7A1F2B] whitespace-nowrap">
+                                {isAvailable ? 'Details →' : 'Sold Out'}
                               </span>
                             </div>
                           </div>
 
                           {/* Right Dish Visual */}
-                          <div className="w-[124px] sm:w-[152px] relative shrink-0 bg-[#F3F1EC] border-l border-[#E4E0D8]">
+                          <div className="w-[104px] sm:w-[152px] relative shrink-0 bg-[#F3F1EC] border-l border-[#E4E0D8]">
                             {dish.image ? (
                               <ImageWithFallback
                                 src={dish.image}

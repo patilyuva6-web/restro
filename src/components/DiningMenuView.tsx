@@ -14,9 +14,9 @@ export function DiningMenuView({ menuItems }: DiningMenuViewProps) {
   return (
     <section
       aria-label="Evening Tasting Menu"
-      className="max-w-[1160px] mx-auto px-4 sm:px-6 pt-8 pb-24"
+      className="max-w-[1160px] mx-auto px-3 sm:px-6 pt-6 sm:pt-8 pb-20"
     >
-      <div className="bg-white border border-[#E4E0D8] rounded-xl p-6 sm:p-8">
+      <div className="bg-white border border-[#E4E0D8] rounded-xl p-5 sm:p-8">
         <div className="pb-6 border-b border-[#E4E0D8] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <p className="text-xs font-semibold text-[#7A1F2B] mb-1.5">
